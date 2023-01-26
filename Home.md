@@ -1,8 +1,24 @@
 Deployment setup
 
 OS Ubuntu
-
-sudo bash
-apt update
-apt upgrade -y
-apt install -y atop inetutils-ping
+```bash
+sudo apt update
+sudo apt upgrade -y
+sudo apt install -y atop inetutils-ping vim git
+# reboot: sudo shutdown -r now
+# install go - eg for x86
+curl -L https://go.dev/dl/go1.19.5.linux-amd64.tar.gz | (cd /usr/local; sudo tar xvfz -)
+echo 'PATH=/usr/local/go/bin:$HOME/go/bin:$PATH' >> ~/.profile
+. ~/.profile
+git clone https://github.com/fortio/demo-deployment.git
+cd demo-deployment
+./update.sh # will get service error at the end because of service
+sudo cp fortio.service /etc/systemd/system
+sudo systemctl daemon-reload
+sudo systemctl enable fortio
+sudo systemctl start fortio
+sudo systemctl status fortio
+# also reboot to check it sticks/restarts
+# check debug locally:
+curl -v -H Host:debug.fortio.org localhost
+```
