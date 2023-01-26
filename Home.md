@@ -21,4 +21,8 @@ sudo systemctl status fortio
 # also reboot to check it sticks/restarts
 # check debug locally:
 curl -v -H Host:debug.fortio.org localhost
+# for oracle cloud - ports are blocked on ipv4
+sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT
+sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT
+sudo netfilter-persistent save
 ```
