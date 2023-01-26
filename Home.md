@@ -4,7 +4,7 @@ OS Ubuntu
 ```bash
 sudo apt update
 sudo apt upgrade -y
-sudo apt install -y atop inetutils-ping vim git
+sudo apt install -y atop inetutils-ping vim git net-tools
 # reboot: sudo shutdown -r now
 # install go - eg for x86
 curl -L https://go.dev/dl/go1.19.5.linux-amd64.tar.gz | (cd /usr/local; sudo tar xvfz -)
