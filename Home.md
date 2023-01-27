@@ -25,4 +25,6 @@ curl -v -H Host:debug.fortio.org localhost
 sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT
 sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT
 sudo netfilter-persistent save
+# tailscale
+curl -fsSL https://tailscale.com/install.sh | sh
 ```
