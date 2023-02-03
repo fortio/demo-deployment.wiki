@@ -12,12 +12,11 @@ echo 'PATH=/usr/local/go/bin:$HOME/go/bin:$PATH' >> ~/.profile
 . ~/.profile
 git clone https://github.com/fortio/demo-deployment.git
 cd demo-deployment
-./update.sh # will get service error at the end because of service
+# may copy/share certs
 sudo cp fortio.service /etc/systemd/system
 sudo systemctl daemon-reload
 sudo systemctl enable fortio
-sudo systemctl start fortio
-sudo systemctl status fortio
+./update.sh
 # also reboot to check it sticks/restarts
 # check debug locally:
 curl -v -H Host:debug.fortio.org localhost
@@ -27,4 +26,9 @@ sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT
 sudo netfilter-persistent save
 # tailscale
 curl -fsSL https://tailscale.com/install.sh | sh
+# enable ssh
+sudo tailscale up --ssh
+# reboot to check it all sticks
+sudo shutdown -r now
+sudo systemctl status fortio
 ```
