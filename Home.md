@@ -7,9 +7,12 @@ sudo apt upgrade -y
 sudo apt install -y atop inetutils-ping vim git net-tools
 # reboot: sudo shutdown -r now
 # install go - eg for x86
-curl -L https://go.dev/dl/go1.19.5.linux-amd64.tar.gz | (cd /usr/local; sudo tar xvfz -)
+curl -L https://go.dev/dl/go1.19.6.linux-amd64.tar.gz | (cd /usr/local; sudo tar xvfz -)
+# or arm
+curl -L https://go.dev/dl/go1.19.6.linux-arm64.tar.gz | (cd /usr/local; sudo tar xvfz -)
 echo 'PATH=/usr/local/go/bin:$HOME/go/bin:$PATH' >> ~/.profile
 . ~/.profile
+go version # to check
 git clone https://github.com/fortio/demo-deployment.git
 cd demo-deployment
 # may copy/share certs
