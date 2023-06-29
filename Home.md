@@ -58,7 +58,7 @@ done
 
 Just update the versions:
 ```
-for h in fortio-aws fortio-o-a1 fortio-l1; do    ssh ubuntu@$h `
+for h in fortio-aws fortio-o-a1 fortio-l1; do    ssh ubuntu@$h '
 cd demo-deployment;PATH=/usr/local/go/bin:$HOME/go/bin:$PATH; ./update.sh'; done
 ```
 (^c when happy with logs)
