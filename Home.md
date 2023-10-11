@@ -45,7 +45,7 @@ sudo apt upgrade -y
 eval $(apt-config shell ARCH APT::Architecture); echo $ARCH
 cd /usr/local
 sudo rm -rf go
-curl -L https://go.dev/dl/go1.20.5.linux-$ARCH.tar.gz | sudo tar xfz -
+curl -L https://go.dev/dl/go1.20.10.linux-$ARCH.tar.gz | sudo tar xfz -
 PATH=/usr/local/go/bin:$HOME/go/bin:$PATH
 go version
 cd
