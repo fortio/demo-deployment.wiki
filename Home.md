@@ -36,16 +36,16 @@ sudo shutdown -r now
 sudo systemctl status fortio
 ```
 
-For when there is a golang bump (change 1.21.4 by whichever)
+For when there is a golang bump (change 1.21.8 by whichever)
 ```bash
-for h in fortio-aws fortio-o-a1 fortio-l1; do
+GOVERSION=1.21.8 for h in fortio-aws fortio-o-a1 fortio-l1; do
    ssh ubuntu@$h '
 sudo apt update
 sudo apt upgrade -y
 eval $(apt-config shell ARCH APT::Architecture); echo $ARCH
 cd /usr/local
 sudo rm -rf go
-curl -L https://go.dev/dl/go1.21.4.linux-$ARCH.tar.gz | sudo tar xfz -
+curl -L https://go.dev/dl/go$GOVERSION.linux-$ARCH.tar.gz | sudo tar xfz -
 PATH=/usr/local/go/bin:$HOME/go/bin:$PATH
 go version
 cd
