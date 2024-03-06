@@ -38,8 +38,7 @@ sudo systemctl status fortio
 
 For when there is a golang bump (change 1.21.8 by whichever)
 ```bash
-GOVERSION=1.21.8; for h in fortio-aws fortio-o-a1 fortio-l1; do
-   ssh ubuntu@$h '
+GOVERSION=1.21.8; for h in fortio-aws fortio-o-a1 fortio-l1; do ssh -t ubuntu@$h '
 sudo apt update
 sudo apt upgrade -y
 eval $(apt-config shell ARCH APT::Architecture); echo $ARCH
