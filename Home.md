@@ -44,6 +44,7 @@ sudo apt upgrade -y
 eval $(apt-config shell ARCH APT::Architecture); echo $ARCH
 cd /usr/local
 sudo rm -rf go
+sudo rm -rf ~/go/pkg # free up disk/start fresh when go version changes
 curl -L https://go.dev/dl/go1.21.8.linux-$ARCH.tar.gz | sudo tar xfz -
 PATH=/usr/local/go/bin:$HOME/go/bin:$PATH
 go version
