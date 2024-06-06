@@ -56,9 +56,26 @@ done
 ```
 
 
-Just update the versions:
+Just update the fortio and proxy versions (no change in go version):
 ```
 for h in fortio-aws fortio-o-a1 fortio-l1; do    ssh ubuntu@$h '
 cd demo-deployment;PATH=/usr/local/go/bin:$HOME/go/bin:$PATH; ./update.sh'; done
 ```
-(^c when happy with logs)
+
+To check:
+```
+multicurl -4 https://debug.fortio.org/
+```
+
+(I both cases, ^c when happy with logs)
+
+
+Staggered reboot
+```
+for h in fortio-aws fortio-o-a1 fortio-l1; do ssh -t ubuntu@$h '
+uname -a
+sleep 10
+sudo shutdown -r now
+'
+done
+```
