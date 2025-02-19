@@ -7,9 +7,9 @@ sudo apt upgrade -y
 sudo apt install -y atop inetutils-ping vim git net-tools
 # reboot: sudo shutdown -r now
 # install go - eg for x86
-curl -L https://go.dev/dl/go1.23.3.linux-amd64.tar.gz | (cd /usr/local; sudo tar xvfz -)
+curl -L https://go.dev/dl/go1.23.6.linux-amd64.tar.gz | (cd /usr/local; sudo tar xvfz -)
 # or arm
-curl -L https://go.dev/dl/go1.23.3.linux-arm64.tar.gz | (cd /usr/local; sudo tar xvfz -)
+curl -L https://go.dev/dl/go1.23.6.linux-arm64.tar.gz | (cd /usr/local; sudo tar xvfz -)
 echo 'PATH=/usr/local/go/bin:$HOME/go/bin:$PATH' >> ~/.profile
 . ~/.profile
 go version # to check
@@ -36,7 +36,7 @@ sudo shutdown -r now
 sudo systemctl status fortio
 ```
 
-For when there is a golang bump (change 1.21.8 by whichever)
+For when there is a golang bump (change 1.23.6 by whichever)
 ```bash
 for h in fortio-aws fortio-o-a1 fortio-l1; do ssh -t ubuntu@$h '
 uname -a
@@ -46,7 +46,7 @@ eval $(apt-config shell ARCH APT::Architecture); echo $ARCH
 cd /usr/local
 sudo rm -rf go
 sudo rm -rf ~/go/pkg # free up disk/start fresh when go version changes
-curl -L https://go.dev/dl/go1.23.3.linux-$ARCH.tar.gz | sudo tar xfz -
+curl -L https://go.dev/dl/go1.23.6.linux-$ARCH.tar.gz | sudo tar xfz -
 PATH=/usr/local/go/bin:$HOME/go/bin:$PATH
 go version
 cd
