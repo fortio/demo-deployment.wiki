@@ -46,7 +46,7 @@ eval $(apt-config shell ARCH APT::Architecture); echo $ARCH
 cd /usr/local
 sudo rm -rf go
 sudo rm -rf ~/go/pkg # free up disk/start fresh when go version changes
-curl -L https://go.dev/dl/go1.23.9.linux-$ARCH.tar.gz | sudo tar xfz -
+curl -L https://go.dev/dl/go1.24.5.linux-$ARCH.tar.gz | sudo tar xfz -
 PATH=/usr/local/go/bin:$HOME/go/bin:$PATH
 go version
 cd
