@@ -36,7 +36,7 @@ sudo shutdown -r now
 sudo systemctl status fortio
 ```
 
-For when there is a golang bump (change 1.25.11 by whichever)
+For when there is a golang bump (change 1.26.9 by whichever)
 ```bash
 for h in fortio-aws fortio-o-a1 fortio-l1; do ssh -t ubuntu@$h '
 uname -a
@@ -46,7 +46,7 @@ eval $(apt-config shell ARCH APT::Architecture); echo $ARCH
 cd /usr/local
 sudo rm -rf go
 sudo rm -rf ~/go/pkg # free up disk/start fresh when go version changes
-curl -L https://go.dev/dl/go1.25.11.linux-$ARCH.tar.gz | sudo tar xfz -
+curl -L https://go.dev/dl/go1.26.9.linux-$ARCH.tar.gz | sudo tar xfz -
 PATH=/usr/local/go/bin:$HOME/go/bin:$PATH
 go version
 cd
@@ -79,4 +79,24 @@ sleep 10
 sudo shutdown -r now
 '
 done
+```
+
+
+LOG ROTATION:
+```sh
+sudo vi /etc/logrotate.d/fortio
+```
+with
+```yaml
+/home/ubuntu/demo-deployment/*.log {
+    su ubuntu ubuntu
+    daily
+    rotate 14
+    maxsize 50M
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+}
 ```
