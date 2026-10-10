@@ -42,6 +42,7 @@ for h in fortio-aws fortio-o-a1 fortio-l1; do ssh -t ubuntu@$h '
 uname -a
 sudo apt update
 sudo apt upgrade -y
+sudo apt autoremove -y
 eval $(apt-config shell ARCH APT::Architecture); echo $ARCH
 cd /usr/local
 sudo rm -rf go
